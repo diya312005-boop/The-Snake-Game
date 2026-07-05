@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Snake Game</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="game-wrapper">
+    <!-- Header with title and live score -->
+    <header class="game-header">
+      <h1 class="game-title">Snake</h1>
+      <div class="scores-row">
+        <div class="score-panel">
+          <span class="score-label">Score</span>
+          <span id="score" class="score-value">0</span>
+        </div>
+        <div class="score-panel">
+          <span class="score-label">High Score</span>
+          <span id="highScore" class="score-value score-value-gold">0</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main game canvas -->
+    <main class="game-main">
+      <canvas id="gameCanvas" aria-label="Snake game board"></canvas>
+
+      <!-- Main menu — shown on load -->
+      <div id="menuOverlay" class="overlay" role="dialog" aria-labelledby="menuTitle">
+        <div class="overlay-card">
+          <h2 id="menuTitle" class="overlay-title overlay-title-accent">Snake Game</h2>
+          <p class="overlay-subtitle">Ready to play?</p>
+          <div class="btn-group">
+            <button id="startBtn" class="btn btn-primary" type="button">Start</button>
+            <button id="instructionsBtn" class="btn btn-secondary" type="button">Instructions</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Instructions panel -->
+      <div id="instructionsOverlay" class="overlay hidden" role="dialog" aria-labelledby="instructionsTitle">
+        <div class="overlay-card overlay-card-wide">
+          <h2 id="instructionsTitle" class="overlay-title overlay-title-accent">How to Play</h2>
+          <ul class="instructions-list">
+            <li>Use the <strong>arrow keys</strong> (↑ ↓ ← →) to move the snake.</li>
+            <li>Eat <strong>red, blue, or orange</strong> food to grow by 1 block and change the snake to that color.</li>
+            <li>Hitting a <strong>wall wraps</strong> you to the opposite side on the same row or column.</li>
+            <li>Hitting <strong>your own body</strong> ends the game.</li>
+            <li>Press <strong>Start</strong> to begin — a short countdown will appear first.</li>
+          </ul>
+          <button id="closeInstructionsBtn" class="btn btn-primary" type="button">Got it</button>
+        </div>
+      </div>
+
+      <!-- Countdown overlay (3, 2, 1) -->
+      <div id="countdownOverlay" class="overlay overlay-countdown hidden" aria-live="polite">
+        <span id="countdownNumber" class="countdown-number">3</span>
+      </div>
+
+      <!-- Game Over overlay -->
+      <div id="gameOverOverlay" class="overlay hidden" role="dialog" aria-labelledby="gameOverTitle">
+        <div class="overlay-card">
+          <h2 id="gameOverTitle" class="overlay-title">Game Over</h2>
+          <p class="overlay-message">
+            Final Score: <span id="finalScore">0</span>
+          </p>
+          <p id="newHighScoreMsg" class="overlay-new-record hidden">New High Score!</p>
+          <p class="overlay-message overlay-message-small">
+            High Score: <span id="gameOverHighScore">0</span>
+          </p>
+          <button id="playAgainBtn" class="btn btn-primary" type="button">
+            Play Again
+          </button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

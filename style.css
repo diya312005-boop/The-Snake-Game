@@ -1,0 +1,357 @@
+/* ============================================
+   Snake Game — Modern responsive styling
+   ============================================ */
+
+/* CSS variables for easy theme tweaks */
+:root {
+  --bg-dark: #0f1419;
+  --bg-card: #1a2332;
+  --accent: #3dd68c;
+  --accent-glow: rgba(61, 214, 140, 0.35);
+  --food: #ff6b6b;
+  --food-glow: rgba(255, 107, 107, 0.5);
+  --text: #e8edf4;
+  --text-muted: #8899aa;
+  --border: rgba(255, 255, 255, 0.08);
+  --shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  --radius: 16px;
+  --font: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+/* Reset and base layout */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font);
+  color: var(--text);
+  background: radial-gradient(ellipse at top, #1a2a3a 0%, var(--bg-dark) 60%);
+  padding: 1rem;
+}
+
+/* Centered game container */
+.game-wrapper {
+  width: 100%;
+  max-width: 520px;
+  animation: fadeIn 0.6s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Header: title + score */
+.game-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  padding: 0 0.25rem;
+}
+
+.game-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  background: linear-gradient(135deg, var(--accent), #2eb872);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.score-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.15rem;
+}
+
+.scores-row {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.score-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+}
+
+.score-value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+  transition: transform 0.15s ease;
+}
+
+.score-value-gold {
+  color: #ffd43b;
+}
+
+.score-value-highscore-pop {
+  animation: scorePop 0.35s ease;
+}
+
+/* Brief pop animation when score increases (added via JS class) */
+.score-value.score-pop {
+  animation: scorePop 0.25s ease;
+}
+
+@keyframes scorePop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+/* Canvas area */
+.game-main {
+  position: relative;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+#gameCanvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+}
+
+/* Game Over overlay */
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 20, 25, 0.82);
+  backdrop-filter: blur(4px);
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.overlay.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.overlay:not(.hidden) .overlay-card {
+  animation: slideUp 0.35s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.overlay-card {
+  text-align: center;
+  padding: 2rem 2.5rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.overlay-title {
+  font-size: 1.75rem;
+  margin-bottom: 0.75rem;
+  color: var(--food);
+}
+
+.overlay-title-accent {
+  color: var(--accent);
+}
+
+.overlay-subtitle {
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
+}
+
+.overlay-card-wide {
+  max-width: 360px;
+  text-align: left;
+}
+
+.instructions-list {
+  list-style: none;
+  margin-bottom: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.instructions-list li {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  padding-left: 1.25rem;
+  position: relative;
+}
+
+.instructions-list li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-weight: bold;
+}
+
+.instructions-list strong {
+  color: var(--text);
+}
+
+/* Button group on menu */
+.btn-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* Shared button styles */
+.btn {
+  padding: 0.75rem 2rem;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: inherit;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.btn-primary {
+  color: var(--bg-dark);
+  background: linear-gradient(135deg, var(--accent), #2eb872);
+  box-shadow: 0 4px 16px var(--accent-glow);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px var(--accent-glow);
+}
+
+.btn-secondary {
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--border);
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.05);
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Countdown overlay */
+.overlay-countdown {
+  background: rgba(15, 20, 25, 0.65);
+}
+
+.countdown-number {
+  font-size: 6rem;
+  font-weight: 800;
+  color: var(--accent);
+  text-shadow: 0 0 40px var(--accent-glow);
+  animation: countdownPulse 0.9s ease-out;
+}
+
+@keyframes countdownPulse {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.overlay-message {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
+}
+
+.overlay-message-small {
+  font-size: 0.95rem;
+  margin-bottom: 1.25rem;
+  margin-top: -0.75rem;
+}
+
+.overlay-new-record {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #ffd43b;
+  margin-bottom: 0.5rem;
+  animation: scorePop 0.4s ease;
+}
+
+#finalScore {
+  font-weight: 700;
+  color: var(--accent);
+  font-size: 1.25rem;
+}
+
+/* Smaller screens */
+@media (max-width: 400px) {
+  .game-title {
+    font-size: 1.4rem;
+  }
+
+  .score-value {
+    font-size: 1.4rem;
+  }
+
+  .scores-row {
+    gap: 1rem;
+  }
+
+  .overlay-card {
+    padding: 1.5rem 1.75rem;
+    margin: 0 1rem;
+  }
+
+  .countdown-number {
+    font-size: 4.5rem;
+  }
+}
